@@ -428,15 +428,15 @@ class PromptCombinatorRandomPrompts:
             "required": {
                 "prompts": ("STRING", {"default": '', "multiline": True, "forceInput": True}),
                 "combination_ids": ("PROMPTCOMBINATORIDS",),
-                "count": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff}),
-                "seed": ("INT", {"default": 0, "min": 0, "max": 0xffffffffffffffff}),
+                "count": ("INT", {"default": 0, "min": 0, "max": 9000000000000000}),
+                "seed": ("INT", {"default": 0, "min": 0, "max": 9000000000000000}),
             },
         }
     INPUT_IS_LIST = True
 
-    RETURN_TYPES = ("STRING", "PROMPTCOMBINATORIDS", "STRING")
-    RETURN_NAMES = ("prompts", "combination_ids", "filenames")
-    OUTPUT_IS_LIST = (True, True, True)
+    RETURN_TYPES = ("STRING", "PROMPTCOMBINATORIDS", "STRING", "INT")
+    RETURN_NAMES = ("prompts", "combination_ids", "filenames", "seeds")
+    OUTPUT_IS_LIST = (True, True, True, True)
 
     FUNCTION = "pick_random_list"
 
@@ -450,6 +450,7 @@ class PromptCombinatorRandomPrompts:
         new_prompts = []
         new_combination_ids = []
         new_filenames = []
+        new_seeds = []
     
         for x in range(count[0]):
             index = random.randint(0, len(prompts) - 1)
@@ -461,5 +462,6 @@ class PromptCombinatorRandomPrompts:
             new_prompts.append(prompt)
             new_combination_ids.append(combination_id)
             new_filenames.append(filename)
+            new_seeds.append(random.randint(0, 9000000000000000))
 
-        return (new_prompts, new_combination_ids, new_filenames)
+        return (new_prompts, new_combination_ids, new_filenames, new_seeds)
